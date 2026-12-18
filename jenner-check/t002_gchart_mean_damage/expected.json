@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T02:38:22.642109Z",
+  "_captured_run_id": "r_e7aba6b50f134bab9df93afa88035121",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE GCHART used",
+    "NOTE: PROCEDURE SORT used",
+    "NOTE: PROCEDURE SURVEYSELECT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

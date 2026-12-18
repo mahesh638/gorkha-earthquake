@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T02:38:20.254737Z",
+  "_captured_run_id": "r_3396834b0aac4dd2a18cbd83ec43d7a5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE FREQ used",
+    "NOTE: PROCEDURE GLMSELECT used",
+    "NOTE: PROCEDURE PRINT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

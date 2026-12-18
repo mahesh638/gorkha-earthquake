@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_gchart_mean_damage",
+  "source_file": "code.sas",
+  "source_blob_sha": "009cd101892f78b01ca06b476f72f81201ad21c8",
+  "source_commit": "fba2389c24c84b5ce37caa1f124d820db068d3e3",
+  "notes": "five PROC GCHART VBAR charts of mean damage_grade per building feature (code.sas lines 18-22); same mock 60-row table"
+}

@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock stand-in for foo.csv (the DrivenData Nepal earthquake file): 60 rows, same column names. */
+5          data new;
+6            call streaminit(7);
+7            length foundation_type_r ground_floor_type_v roof_type_x $1;
+8            do i=1 to 60;
+9              building_id=i;
+10             foundation_type_r=substr('rhiuw',ceil(rand('uniform')*5),1);
+11             ground_floor_type_v=substr('fmvxz',ceil(rand('uniform')*5),1);
+12             roof_type_x=substr('nqx',ceil(rand('uniform')*3),1);
+13             HSSMMS=(rand('uniform')>0.5);
+14             HSSCMB=(rand('uniform')>0.7);
+15             damage_grade=1+floor(rand('uniform')*3);
+16             output;
+17           end;
+18           drop i;
+19         run;
+
+NOTE: The data set WORK.NEW has 60 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         proc sort data=new; by ground_floor_type_v; run;
+NOTE: There were 60 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.NEW has 60 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         proc surveyselect data=new out=traintest seed=123 samprate=0.8 method=srs outall;
+22         run;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         proc gchart; vbar foundation_type_r/discrete TYPE=mean SUMVAR=damage_grade;
+25         proc gchart; vbar ground_floor_type_v/discrete TYPE= mean SUMVAR=damage_grade;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.08 seconds
+      
+
+26         proc gchart; vbar HSSMMS/discrete TYPE=mean SUMVAR= damage_grade;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+27         proc gchart; vbar roof_type_x/discrete TYPE=mean SUMVAR= damage_grade;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+28         proc gchart; vbar HSSCMB/discrete TYPE=mean SUMVAR=damage_grade;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_freq_chisq_damage",
+  "source_file": "code.sas",
+  "source_blob_sha": "009cd101892f78b01ca06b476f72f81201ad21c8",
+  "source_commit": "fba2389c24c84b5ce37caa1f124d820db068d3e3",
+  "notes": "five PROC FREQ damage_grade cross-tabs with CHISQ, the first BY ground_floor_type_v (code.sas lines 25-29); same mock table"
+}

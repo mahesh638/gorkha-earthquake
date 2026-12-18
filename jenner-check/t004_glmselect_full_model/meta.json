@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_glmselect_full_model",
+  "source_file": "code.sas",
+  "source_blob_sha": "009cd101892f78b01ca06b476f72f81201ad21c8",
+  "source_commit": "fba2389c24c84b5ce37caa1f124d820db068d3e3",
+  "notes": "full-feature PROC GLMSELECT LAR/CV model, 60+ CLASS effects (code.sas lines 33-64); mock 80-row table with every named column"
+}

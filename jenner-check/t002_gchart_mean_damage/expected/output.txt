@@ -1,0 +1,12 @@
+                                                   The Jenner System               02:38 Friday, December 18, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                            Input Data Set         NEW      
+                                            Random Number Seed     123      
+                                            Sampling Rate          0.8      
+                                            Selection Probability  0.8      
+                                            Sampling Weight        1.25     
+                                            Output Data Set        TRAINTEST
